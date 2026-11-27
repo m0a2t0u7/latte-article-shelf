@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="note「深夜ラテ」の記事を、12のブレンドに分けたメニュー。AI検証、AIイラストのプロンプト、子どもと遊べるブラウザゲーム。">
+<title>深夜ラテのnote案内所</title>
+<meta property="og:title" content="深夜ラテのnote案内所">
+<meta property="og:description" content="note「深夜ラテ」の記事を、12のブレンドに分けたメニュー。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://m0a2t0u7.github.io/latte-article-shelf/assets/note-preview-v17.jpg">
+<meta property="og:image:secure_url" content="https://m0a2t0u7.github.io/latte-article-shelf/assets/note-preview-v17.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="星空のラテカップに浮かぶ深夜ラテのAIフクロウ">
+<meta property="og:url" content="https://m0a2t0u7.github.io/latte-article-shelf/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="深夜ラテのnote案内所">
+<meta name="twitter:description" content="note「深夜ラテ」の記事を、12のブレンドに分けたメニュー。">
+<meta name="twitter:image" content="https://m0a2t0u7.github.io/latte-article-shelf/assets/note-preview-v17.jpg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}/* Atmospheric main visual */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hero-world{max-width:1600px;margin:0 auto;padding:20px 24px 28px}
+.hero-world>img{display:block;width:100%;height:auto;object-fit:contain;border-radius:0}
+@media(max-width:640px){.hero-world{padding:10px 10px 18px}.hero-world>img{border-radius:0}}
+</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: a café reading menu. Hero = top-down latte whose foam art is the owl. Then a two-column menu of 12 blends, a first-three tasting flight, one shelf per blend (vertical mincho title + featured pour + rail), and the full menu list. */
+:root{
+  --bg:#ffffff;--bg-2:#f7f8fc;--surface:#ffffff;--surface-2:#f0f2f8;
+  --line:rgba(20,30,56,.11);--line-strong:rgba(20,30,56,.22);
+  --fg:#17223b;--muted:#626b7c;--accent:#c82d72;--accent-ink:#ffffff;
+  --porcelain:#f5f7fc;--foam:#fff9ef;--tile-l:96%;--tile-c:.015;
+  --crema-l:46%;--grain:0;--shade:.07;
+  --f-display:"Shippori Mincho B1","Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New","Noto Sans CJK JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-latin:"Cormorant Garamond","Noto Serif CJK JP",Georgia,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:var(--grain);background-image:var(--noise);mix-blend-mode:overlay}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:inherit}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:28px}
+.latin{font-family:var(--f-latin);font-style:italic;font-weight:500;letter-spacing:.01em}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.label{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+@media(max-width:640px){.top .wrap{gap:8px}.brand{gap:5px}.brand-mark{width:32px;height:32px}.brand-name{font-size:13px;letter-spacing:0}.top nav{font-size:11px}.top nav .cta{padding:7px 9px}}
+/* ---------- header ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in oklab,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand-mark{width:42px;height:42px;flex:none;object-fit:contain}
+.brand-name{font-family:var(--f-body);font-weight:700;font-size:17px;letter-spacing:.08em;white-space:nowrap}
+.brand-sub{font-size:13px;color:var(--muted);white-space:nowrap}
+.top nav{display:flex;align-items:center;gap:22px;font-size:13px}
+.top nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.top nav a:hover{color:var(--fg)}
+.top .cta{color:var(--fg);border:1px solid var(--line-strong);padding:7px 14px;border-radius:999px;transition:border-color .2s,background .2s}
+.top .cta:hover{border-color:var(--accent);background:color-mix(in oklab,var(--accent) 12%,transparent)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.65fr);align-items:center;gap:16px 20px;padding-block:28px 24px}
+.hero-copy{display:contents}
+.hero-kicker{grid-column:1;grid-row:1;position:relative;z-index:2}
+.hero h1{grid-column:1;grid-row:2;position:relative;z-index:2}
+.hero-lead{grid-column:1/-1;max-width:64em!important}
+.hero .receipt,.hero-actions{grid-column:1/-1}
+.hero .cup-stage{grid-column:2;grid-row:1/3;width:100%;max-width:300px;align-self:center}
+@media (min-width:760px){
+ .hero{grid-template-columns:minmax(0,1fr) minmax(230px,.65fr);gap:18px 36px;padding-block:36px 28px}
+ .hero .receipt{grid-column:1;grid-row:4}
+ .hero-actions{grid-column:2;grid-row:4;justify-content:center}
+}
+.hero-kicker{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.hero-kicker .latin{font-size:22px;color:var(--accent)}
+.hero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,5.3vw,64px);line-height:1.12;letter-spacing:-.01em}
+.hero h1 .line{display:block;white-space:nowrap}
+.hero h1 .blend{color:var(--accent);font-weight:800}
+.hero h1 .small{font-size:.5em;font-weight:500;letter-spacing:.04em;color:var(--muted);display:block;margin-top:.5em}
+.hero-lead{max-width:30em;color:var(--muted);font-size:15.5px}
+.receipt{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:480px}
+.receipt div{padding:12px 22px 12px 0;display:grid;gap:0}
+.receipt div+div{padding-left:22px;border-left:1px solid var(--line)}
+.receipt b{font-family:var(--f-display);font-weight:700;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+.receipt b small{font-size:14px;font-weight:500;margin-left:3px;color:var(--muted)}
+.receipt span{font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:500;border:1px solid var(--line-strong);transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s;cursor:pointer;background:transparent}
+.btn svg{width:14px;height:14px;transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateY(2px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+.cup-stage{position:relative;justify-self:center;width:min(100%,540px);aspect-ratio:1/1;max-width:100%}
+.cup-stage svg.cup{width:100%;height:100%;overflow:visible}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;clip-path:none;transition:transform .5s var(--ease)}
+.hero-img.swirl{transform:rotate(-5deg) scale(1.035)}
+.cup-stage.has-img svg.cup{visibility:hidden}
+.cup-stage.has-img svg.cup .foam-art,.cup-stage.has-img svg.cup>circle,.cup-stage.has-img svg.cup>rect,.cup-stage.has-img svg.cup>ellipse{display:none}
+.cupimg{display:block;aspect-ratio:1/1;height:auto;object-fit:contain;clip-path:none;rotate:0deg}
+.mascot{width:clamp(120px,16vw,200px);height:auto;display:block;margin-bottom:8px;clip-path:none}
+.cup-btn{position:absolute;inset:14%;border-radius:50%;background:none;border:0;cursor:pointer}
+.cup-btn:focus-visible{outline-offset:-10px}
+.steam path{fill:none;stroke:var(--fg);stroke-width:1.4;stroke-linecap:round;opacity:0;animation:steam 6s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:2s}
+.steam path:nth-child(3){animation-delay:4s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}25%{opacity:.28}70%{opacity:.12}100%{opacity:0;transform:translateY(-26px)}}
+.foam-art{transform-origin:250px 250px;transition:transform 1.4s var(--ease)}
+.foam-art.swirl{transform:rotate(360deg)}
+.eye-lid{transform-box:fill-box;transform-origin:center;transform:scaleY(0);transition:transform .12s}
+.blink .eye-lid{transform:scaleY(1)}
+.pour{stroke-dasharray:var(--len);stroke-dashoffset:0;animation:pour 2.2s var(--ease) .2s both}
+@keyframes pour{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.say{position:absolute;right:2%;top:6%;max-width:15em;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:13px;line-height:1.6;box-shadow:0 20px 40px -28px rgba(0,0,0,.6);transition:transform .35s var(--ease)}
+.say.pop{animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.cup-caption{position:absolute;left:0;right:0;bottom:-8px;text-align:center;font-size:12px;color:var(--muted)}
+
+/* ticker */
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--bg-2)}
+.ticker-track{display:flex;width:max-content;animation:tick 60s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker a{display:flex;align-items:center;gap:14px;padding:13px 28px;text-decoration:none;font-size:13.5px;white-space:nowrap;color:var(--muted);transition:color .2s}
+.ticker a:hover{color:var(--fg)}
+.ticker a .mono{font-size:11.5px;color:var(--accent)}
+.ticker a::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--line-strong);margin-left:14px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- section heads ---------- */
+.sec{padding-block:56px 0}
+.sec-head{display:grid;gap:10px;margin-bottom:24px}
+.sec-head .latin{font-size:20px;color:var(--accent)}
+.sec-head h2{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.2vw,46px);line-height:1.25}
+.sec-head p{color:var(--muted);max-width:34em}
+.sec-head.split{grid-template-columns:1fr;align-items:end}
+@media (min-width:900px){.sec-head.split{grid-template-columns:1fr auto;gap:10px 40px}}
+
+/* ---------- menu board ---------- */
+.moods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.mood{border:1px solid var(--line-strong);background:transparent;border-radius:999px;padding:8px 16px;font-size:13.5px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.mood:hover{border-color:var(--accent);color:var(--accent)}
+.mood[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.menu{display:grid;grid-template-columns:1fr;column-gap:56px;border-top:1px solid var(--line)}
+@media (min-width:900px){.menu{grid-template-columns:1fr 1fr}}
+.menu-item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:18px;padding:18px 2px;border-bottom:1px solid var(--line);text-decoration:none;transition:opacity .3s}
+.menu-item .cupico{width:64px;height:64px;transition:transform .8s var(--ease)}
+.menu-item:hover .cupico{transform:translateY(-2px)}
+.menu-item .nm{display:grid;gap:2px;min-width:0}
+.menu-item h3{font-family:var(--f-display);font-weight:700;font-size:20px;line-height:1.35;transition:color .2s}
+.menu-item:hover h3{color:var(--accent)}
+.menu-item small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-item .qty{font-family:var(--f-display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:3px}
+.menu-item .qty small{font-family:var(--f-body);font-size:12px}
+.menu-item.dim{opacity:.28}
+.drink{font-family:var(--f-latin);font-style:italic;font-size:14.5px;color:var(--accent);margin-right:10px}
+.tcu{text-combine-upright:all}
+
+/* ---------- tasting flight ---------- */
+.flight{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:760px){.flight{grid-template-columns:repeat(3,1fr)}}
+.flight-card{position:relative;display:grid;grid-template-rows:auto 1fr;text-decoration:none;border-top:1px solid var(--line-strong);padding-top:18px;gap:18px}
+.flight-no{display:flex;align-items:baseline;justify-content:space-between}
+.flight-no b{font-family:var(--f-display);font-weight:800;font-size:44px;line-height:1;color:var(--accent)}
+.flight-no span{font-size:12px;color:var(--muted)}
+.flight-card .art{position:relative;aspect-ratio:1280/670;border-radius:6px;background:oklch(var(--tile-l) var(--tile-c) var(--h));display:grid;place-items:center;overflow:hidden}
+.flight-card .art svg,.flight-card .art .cupimg{width:62%;transition:transform 1s var(--ease)}
+.flight-card:hover .art svg,.flight-card:hover .art .cupimg{transform:scale(1.03)}
+.flight-card h3{font-weight:700;font-size:16px;line-height:1.6;margin-top:12px}
+.flight-card:hover h3{color:var(--accent)}
+.flight-card p{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* ---------- shelves ---------- */
+.shelf{display:grid;grid-template-columns:1fr;gap:22px;padding-block:36px;border-top:1px solid var(--line)}
+@media (min-width:900px){.shelf{grid-template-columns:96px minmax(0,1fr);gap:40px}}
+.spine{display:flex;flex-direction:row;align-items:center;gap:12px;min-width:0}
+.spine .cupico{width:56px;height:56px}
+.spine h2{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,3.6vw,34px);line-height:1.2}
+@media (min-width:900px){
+  .spine{flex-direction:column;align-items:center;position:sticky;top:90px;align-self:start}
+  .spine h2{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.14em;font-size:32px;line-height:1.1}
+}
+.shelf-main{display:grid;gap:26px;min-width:0}
+.shelf-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.shelf-head .intro{display:grid;gap:4px;min-width:0}
+.shelf-head .latin{font-size:18px;color:var(--accent)}
+.shelf-head p{color:var(--muted);font-size:14px}
+.shelf-tools{display:flex;align-items:center;gap:16px}
+.qty-line{font-family:var(--f-display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.qty-line small{font-family:var(--f-body);font-size:12px;color:var(--muted);margin-left:2px}
+.linkbtn{display:inline-flex;align-items:center;gap:8px;background:none;border:0;border-bottom:1px solid var(--line-strong);padding:4px 0;font-size:13.5px;cursor:pointer;transition:color .2s,border-color .2s}
+.linkbtn:hover{color:var(--accent);border-color:var(--accent)}
+.linkbtn svg{width:13px;height:13px}
+
+.feature{display:grid;grid-template-columns:1fr;text-decoration:none;border-radius:10px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+@media (min-width:700px){.feature{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.feature .art{position:relative;aspect-ratio:1280/670;background:oklch(var(--tile-l) var(--tile-c) var(--h));display:grid;place-items:center;overflow:hidden;max-width:100%}
+@media (min-width:700px){.feature .art{aspect-ratio:1280/670;min-height:0;align-self:center}}
+.feature .art svg,.feature .art .cupimg{width:min(56%,240px);transition:transform 1.2s var(--ease)}
+.feature:hover .art svg,.feature:hover .art .cupimg{transform:scale(1.025)}
+.feature .body{padding:28px;display:grid;align-content:space-between;gap:22px;min-width:0}
+.feature .kick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.feature h3{font-family:var(--f-display);font-weight:700;font-size:clamp(20px,2.4vw,26px);line-height:1.5;margin-top:10px}
+.feature:hover h3{color:var(--accent)}
+.feature .go{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+.feature .go svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.feature:hover .go svg{transform:translateX(4px)}
+.ep-big{position:absolute;right:18px;bottom:10px;font-family:var(--f-display);font-weight:800;font-size:64px;line-height:1;color:var(--fg);opacity:.9;font-variant-numeric:tabular-nums}
+.ep-big.drink-big{font-family:var(--f-latin);font-style:italic;font-weight:500;font-size:clamp(22px,2.6vw,32px);opacity:.8}
+.art .series-tag{position:absolute;left:16px;top:14px;font-size:11.5px;letter-spacing:.08em;color:var(--fg);opacity:.72}
+
+.rail-wrap{position:relative}
+.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;overflow:visible;padding-bottom:0}
+@media(min-width:1000px){.rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rail>*{scroll-snap-align:start}
+.card{display:grid;grid-template-rows:auto 1fr;gap:12px;text-decoration:none;min-width:0}
+.card .art{position:relative;aspect-ratio:1280/670;border-radius:8px;background:oklch(var(--tile-l) var(--tile-c) var(--h));display:grid;place-items:center;overflow:hidden;max-width:100%}
+.card .art .pos{position:absolute;width:58%;left:21%;top:50%;translate:0 -50%;transition:translate 1s var(--ease)}
+.card .art .pos svg,.card .art .pos .cupimg{display:block;width:100%;transition:transform 1s var(--ease)}
+.card .art .pos[data-v="1"]{width:96%;left:34%;top:62%}
+.card .art .pos[data-v="2"]{width:74%;left:-14%;top:34%}
+.card .art .pos[data-v="3"]{width:44%;left:28%;top:52%}
+.card:hover .art .pos svg,.card:hover .art .pos .cupimg{transform:scale(1.025)}
+.card .art .series-tag,.card .ep{z-index:2}
+.card .ep{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.card .pos[data-v="1"]~.ep{right:auto;left:14px}
+.card .ep{position:absolute;right:12px;bottom:6px;font-family:var(--f-display);font-weight:800;font-size:32px;line-height:1;font-variant-numeric:tabular-nums;color:var(--fg)}
+.card .ep.soft{font-family:var(--f-mono);font-weight:400;font-size:12px;bottom:12px;opacity:.6}
+.card .art img,.feature .art img,.flight-card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.card h3{font-weight:700;font-size:14.5px;line-height:1.6;transition:color .2s}
+.card:hover h3{color:var(--accent)}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:6px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.price{font-family:var(--f-body);font-size:11px;font-weight:700;padding:1px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
+.new{font-family:var(--f-latin);font-style:italic;font-size:14px;color:var(--accent)}
+
+/* ---------- full menu ---------- */
+.find{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.search{position:relative;flex:1 1 280px;max-width:420px}
+.search input{width:100%;padding:13px 16px 13px 42px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--fg);font:inherit;font-size:14px;transition:border-color .2s}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:none;border-color:var(--accent)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+.found{font-size:12.5px;color:var(--muted)}
+.sort-control{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);max-width:100%}
+.sort-control select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:11px 12px;max-width:100%;min-height:44px}
+.sort-control select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.likes{font-family:var(--f-body);font-size:12px;white-space:nowrap}
+.data-note{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 20px}
+@media(max-width:480px){.search{max-width:none}.sort-control{flex:1 1 auto}}
+.list{list-style:none;margin:0;padding:0}
+.row a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:center;padding:15px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+@media (min-width:760px){.row a{grid-template-columns:40px minmax(0,1fr) 170px 92px}}
+.row .cupico{width:40px;height:40px;transition:transform .8s var(--ease)}
+.row a:hover .cupico{transform:translateY(-2px)}
+.row h3{font-size:15px;font-weight:500;line-height:1.6;transition:color .2s}
+.row a:hover h3{color:var(--accent)}
+.row .sm{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--muted);margin-top:2px}
+.row .col-s,.row .col-d{display:none}
+@media (min-width:760px){
+  .row .sm{display:none}
+  .row .col-s{display:block;font-size:12.5px;color:var(--muted)}
+  .row .col-d{display:block;text-align:right;font-family:var(--f-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+}
+.row .price{margin-left:6px}
+.empty{padding:36px 2px;color:var(--muted)}
+.list.short{border-top:1px solid var(--line)}
+.list-foot{display:flex;justify-content:center;padding-top:26px}
+
+
+.article-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+.article-grid>li{min-width:0}
+@media(min-width:1000px){#list.article-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.thumb-empty{color:var(--muted);font-size:12px;text-align:center;padding:16px}
+.has-thumbnail .thumb-empty{display:none}
+.card .art,.feature .art,.flight-card .art{background:var(--bg-2)}
+.card h3{font-size:14px;line-height:1.6}
+@media(max-width:360px){.article-grid,.rail{gap:20px 12px}.card h3{font-size:13px}}
+
+/* ---------- footer ---------- */
+footer{margin-top:110px;border-top:1px solid var(--line);background:var(--bg-2)}
+footer .wrap{display:grid;gap:36px;padding-block:64px 56px}
+@media (min-width:900px){footer .wrap{grid-template-columns:1fr auto;align-items:end}}
+.farewell{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,52px);line-height:1.35}
+.farewell .latin{display:block;font-size:.42em;color:var(--accent);margin-bottom:10px}
+.foot-links{display:grid;gap:14px;justify-items:start}
+@media (min-width:900px){.foot-links{justify-items:end}}
+.foot-links nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+.foot-links nav a{text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:2px}
+.foot-links nav a:hover{color:var(--accent);border-color:var(--accent)}
+.foot-links small{color:var(--muted);font-size:12px}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(6,8,6,.6);z-index:40;opacity:0;transition:opacity .25s;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.scrim.show{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--bg);border-top:1px solid var(--line-strong);border-radius:24px 24px 0 0;max-height:88%;display:grid;grid-template-rows:auto 1fr;transform:translateY(100%);transition:transform .38s var(--ease);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (min-width:900px){.sheet{left:50%;right:auto;width:760px;margin-left:-380px}}
+.sheet.show{transform:translateY(0)}
+.sheet-head{padding:12px 26px 18px;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.grip{width:44px;height:4px;border-radius:4px;background:var(--line-strong);justify-self:center;margin-bottom:8px}
+.sheet-row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.sheet-row .ttl{display:flex;align-items:center;gap:14px;min-width:0}
+.sheet-row .cupico{width:48px;height:48px;flex:none}
+.sheet-head h2{font-family:var(--f-display);font-weight:800;font-size:24px;line-height:1.3}
+.sheet-head p{color:var(--muted);font-size:13px}
+.close{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;flex:none}
+.close:hover{border-color:var(--accent)}
+.sheet-body{overflow-y:auto;padding:0 26px 28px;overscroll-behavior:contain}
+
+@media (max-width:560px){
+  .wrap{padding-inline:18px}
+  .top nav .hide-s,.brand-sub{display:none}
+  .top .wrap{gap:8px}.brand{gap:5px}.brand-mark{width:32px;height:32px}.brand-name{font-size:13px;letter-spacing:0}.top nav{font-size:11px}.top nav .cta{padding:7px 9px}
+  .sec{padding-block:40px 0}
+  .say{right:0;top:0;font-size:12.5px}
+  .hero{gap:12px 12px;padding-block:24px 22px}
+  .hero h1{font-size:clamp(22px,5.6vw,31px)}
+  .hero-kicker .latin{font-size:16px}
+  .hero-kicker .label{font-size:10px}
+  .hero .cup-stage .say{top:-10px;right:0;padding:5px 8px;font-size:10px;max-width:13em}
+  .hero .cup-caption{display:none}
+  .hero-lead{font-size:14px}
+  .hero-actions{gap:8px}
+  .hero-actions .btn{padding:10px 16px}
+  .spine h2{font-size:25px}
+  .moods{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding-inline:18px;scrollbar-width:none;padding-bottom:4px}
+  .moods::-webkit-scrollbar{display:none}
+  .mood{white-space:nowrap;flex:none}
+  .receipt b{font-size:24px}
+  .receipt div{padding-right:14px}
+  .receipt div+div{padding-left:14px}
+  .feature .body{padding:20px}
+}
+/* Section scenes: use explicit columns to prevent narrow implicit tracks. */
+.sec-head.scene-heading{grid-template-columns:minmax(0,1fr) minmax(0,34%);align-items:center;gap:10px 32px}
+.scene-heading>div{grid-column:1;grid-row:1;min-width:0}
+.scene-heading>p{grid-column:1;grid-row:2;max-width:38em}
+.scene-heading-img{grid-column:2;grid-row:1/3;display:block;width:100%;height:auto;border-radius:0}
+.scene-create{display:block;width:100%;max-width:760px;height:auto;border-radius:0}
+@media(max-width:899px){
+ .sec-head.scene-heading{grid-template-columns:minmax(0,1fr);gap:14px}
+ .scene-heading>div,.scene-heading>p,.scene-heading-img{grid-column:1;grid-row:auto}
+ .scene-heading-img{width:100%;max-width:520px;justify-self:center}
+}
+.brand-mark{width:28px;height:28px}
+@media(max-width:640px){
+ .top .wrap{gap:8px;padding-block:10px}
+ .brand{flex:1;gap:6px;min-width:0}
+ .brand-mark{width:26px;height:26px}
+ .brand-name{font-size:13px;letter-spacing:0;white-space:normal;line-height:1.4;overflow-wrap:anywhere}
+ .top nav{flex:none;gap:0;font-size:11px}
+ .top nav .hide-s{display:none}
+ .top nav .cta{padding:7px 9px;white-space:nowrap}
+ .sec-head h2{font-size:28px;line-height:1.4;overflow-wrap:break-word}
+}
+/* Category illustrations accompany the original cup icons. */
+.menu-item{grid-template-columns:64px minmax(0,1fr) auto;gap:14px 16px;padding-block:20px}
+.menu-banner{grid-column:1/-1;display:block;width:100%;height:auto;border-radius:0}
+.shelf-banner{grid-column:1/-1;display:block;width:100%;height:auto;border-radius:0}
+@media(max-width:640px){.menu-item{grid-template-columns:48px minmax(0,1fr) auto;gap:10px 12px}.menu-item .cupico{width:48px;height:48px}.menu-item h3{font-size:19px}.shelf{gap:18px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="深夜ラテのnote案内所の先頭へ">
+      <img class="brand-mark" src="assets/logo-owl-blue.png" width="28" height="28" alt="" decoding="async">
+      <span class="brand-name">深夜ラテのnote案内所</span>
+    </a>
+    <nav aria-label="ページ内">
+      <a class="hide-s" href="#menu">メニュー</a>
+      <a class="hide-s" href="#all">全記事</a>
+      <a class="cta" href="https://note.com/shinya_latte" target="_blank" rel="noopener">noteプロフィール</a>
+    </nav>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3" opacity=".45"/>
+      <circle cx="50" cy="50" r="36" fill="var(--accent)"/>
+      <circle cx="39" cy="46" r="10" fill="var(--bg)"/>
+      <circle cx="61" cy="46" r="10" fill="var(--bg)"/>
+      <circle cx="40" cy="46" r="4" fill="var(--accent)"/>
+      <circle cx="62" cy="46" r="4" fill="var(--accent)"/>
+      <path d="M46 58 L50 65 L54 58 Z" fill="var(--bg)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="top">
+  <section class="hero-world" aria-labelledby="heroTitle">
+    <h1 id="heroTitle" class="sr-only">深夜ラテのnote案内所</h1>
+    <img src="assets/hero-world.png" width="1774" height="887" alt="星空に浮かぶラテカップから顔を出す宇宙服のフクロウ。周囲をピンクの星の軌道とミルクの雲が包む。" fetchpriority="high" decoding="async">
+  </section>
+
+  <div class="ticker" aria-label="新しい記事">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <section class="wrap sec" id="menu" aria-labelledby="menuTitle">
+    <div class="sec-head">
+      <span class="latin">Menu — twelve blends</span>
+      <h2 id="menuTitle">本日のメニュー</h2>
+      <p>シリーズを12のブレンドに分けています。気分を選ぶと、合うブレンドだけが浮かび上がります。</p>
+    </div>
+    <div class="moods" id="moods" role="group" aria-label="気分で選ぶ"></div>
+    <div class="menu" id="menuList"></div>
+  </section>
+
+  <section class="wrap sec" id="first" aria-labelledby="firstTitle">
+    <div class="sec-head split scene-heading">
+      <div style="display:grid;gap:10px">
+        <span class="latin">A tasting flight</span>
+        <h2 id="firstTitle">はじめての方へ、まず三杯</h2>
+      </div>
+      <p>上から順に読むと、目の描き分け、画質の直し方、AIの裏側までひと通りつかめます。</p>
+      <img class="scene-heading-img" src="assets/scene-atelier.png" width="1774" height="887" alt="紙のアトリエで手を振るフクロウ" loading="lazy" decoding="async">
+    </div>
+    <div class="flight" id="flight"></div>
+  </section>
+
+  <div class="wrap sec" id="shelves" style="padding-top:88px"></div>
+
+  <section class="wrap sec" id="all" aria-labelledby="allTitle">
+    <div class="sec-head split scene-heading">
+      <div style="display:grid;gap:10px">
+        <span class="latin">Every cup</span>
+        <h2 id="allTitle">全記事</h2>
+      </div>
+      <p>キーワードでも探せます。上の「気分」と組み合わせて絞り込めます。</p>
+      <img class="scene-heading-img" src="assets/scene-library.png" width="1774" height="887" alt="深夜の図書館で本を読むフクロウ" loading="lazy" decoding="async">
+    </div>
+    <div class="find">
+      <label class="search" for="q">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="例：Claude、ゲーム、プロンプト" autocomplete="off" aria-label="記事をキーワードで探す">
+      </label>
+      <label class="sort-control" for="articleSort">並び順<select id="articleSort"><option value="newest">新着順</option><option value="likes">スキが多い順</option></select></label>
+      <span class="found" id="found" aria-live="polite"></span>
+    </div>
+    <p class="data-note" id="likesUpdated"></p>
+    <ul class="list article-grid" id="list"></ul>
+    <div class="list-foot"><button class="btn btn-ghost" id="listMore" type="button">もっと見る</button></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img class="mascot" id="mascotImg" alt="カップを持って手を振るフクロウ" hidden>
+    <p class="farewell"><span class="latin">Thank you for stopping by</span>また、ゆっくり<br>読みに来てください。</p></div>
+    <div class="foot-links">
+      <nav aria-label="SNS">
+        <a href="https://note.com/shinya_latte" target="_blank" rel="noopener">note</a>
+        <a href="https://x.com/shinya_latte" target="_blank" rel="noopener">X</a>
+        <a href="https://www.instagram.com/shenyerate/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.threads.com/@shinyalatte" target="_blank" rel="noopener">Threads</a>
+        <a href="https://note.com/shinya_latte/n/n5975bfb8f99b" target="_blank" rel="noopener">note版の案内所</a>
+      </nav>
+      <small>深夜ラテ｜AI×ブレンド　記事データは2026年11月13日時点</small>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-head">
+    <div class="grip" aria-hidden="true"></div>
+    <div class="sheet-row">
+      <div class="ttl"><span id="sheetIco"></span><div><h2 id="sheetTitle"></h2><p id="sheetSub"></p></div></div>
+      <button class="close" id="sheetClose" type="button" aria-label="閉じる">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="sheet-body"><ul class="list article-grid" id="sheetList"></ul></div>
+</div>
+
+<script>
+const IMG = "https://assets.st-note.com/production/uploads/images/";
+const TODAY = "2026-11-13";
+
+const SERIES = [
+  {id:"s1", cup:"46% .085 58", name:"AIをはじめる", sub:"ゼロからのAI", en:"Café latte", catch:"これから始める人へ。全体像と、最初の一歩。", h:150, art:"heart", goal:"start"},
+  {id:"s2", cup:"56% .11 128", name:"図でわかるAI用語", sub:"AI用語図解シリーズ", en:"Matcha latte", catch:"5つずつ、図で覚えるAIの言葉。", h:195, art:"chain", goal:"start"},
+  {id:"s3", cup:"40% .075 42", name:"描くを学ぶ", sub:"AIイラスト勉強ノート", en:"Hojicha latte", catch:"目・口鼻・絵柄。描き分けをマップで整理。", h:100, art:"rosetta", goal:"draw"},
+  {id:"s4", cup:"54% .105 62", name:"コピーしてつくる", sub:"画像生成プロンプト", en:"Chai latte", catch:"そのまま貼って使える、プロンプト全文。", h:70, art:"tulip", goal:"draw"},
+  {id:"s5", cup:"40% .012 90", name:"ポーズを選ぶ", sub:"ポーズ図鑑", en:"Black sesame latte", catch:"AIイラストのポーズを、選んでコピー。", h:125, art:"leaf", goal:"draw"},
+  {id:"s6", cup:"33% .06 32", name:"親子で遊ぶ", sub:"こどものひまつぶしゲーム", en:"Hot cocoa", catch:"インストール不要・広告なしのブラウザゲーム。", h:45, art:"spiral", goal:"kids"},
+  {id:"s7", cup:"60% .115 72", name:"AIにうまく頼む", sub:"プロンプト術100選", en:"Caramel latte", catch:"役割・前提・依頼・出力形式を、100個ずつ。", h:170, art:"rings", goal:"prompt"},
+  {id:"s8", cup:"35% .065 40", name:"つくる・仕組みにする", sub:"自作ツールと『作ってみる』", en:"Café mocha", catch:"AIと一緒に作った道具と、その制作ログ。", h:220, art:"pinwheel", goal:"make"},
+  {id:"s9", cup:"50% .11 262", name:"ブラウザを便利に", sub:"AI×Chrome拡張", en:"Butterfly pea latte", catch:"自然言語で作ったChrome拡張と、入れ方ガイド。", h:245, art:"wave", goal:"make"},
+  {id:"s10", cup:"29% .045 48", name:"知る・気をつける", sub:"AIニュースと使うときのヒント", en:"Espresso macchiato", catch:"新モデル・新機能を、使う側の目線で整理。", h:270, art:"etch", goal:"news"},
+  {id:"s11", cup:"60% .12 12", name:"書くヒントを探す", sub:"noteネタ需要観測ノート", en:"Strawberry latte", catch:"人気テーマとダッシュボードを、実データで。", h:30, art:"moon", goal:"note"},
+  {id:"s12", cup:"48% .1 318", name:"ひと息、読みもの", sub:"深夜ラテの記録", en:"Purple sweet potato latte", catch:"節目のお礼と、ときどきの近況。", h:12, art:"owl", goal:"rest"}
+];
+
+const MOODS = [
+  {id:"all", label:"ぜんぶ見る"},
+  {id:"start", label:"AIをこれから始めたい"},
+  {id:"draw", label:"AIで絵をつくりたい"},
+  {id:"kids", label:"子どもと遊べるものがほしい"},
+  {id:"prompt", label:"AIへの頼み方を知りたい"},
+  {id:"make", label:"自分で道具を作りたい"},
+  {id:"news", label:"AIの最近の動きを知りたい"},
+  {id:"note", label:"noteを書いている"},
+  {id:"rest", label:"ひと息つきたい"}
+];
+
+const LIKES_UPDATED = "2026年11月13日";
+const LIKE_COUNTS = {"nb9ecb8fcc4a3":14,"n0c862e4ce02e":15,"nb3504c7fe232":10,"n0f243fde168a":13,"nc75c08ce6b24":6,"n549c7f4cf92b":22,"n2d077cae28c2":42,"nc43aaa966985":16,"n33cd1427d229":13,"n19dc054407b3":27,"nfe4a31b4264f":12,"ncb8c5d45125d":36,"ne55b1f8ee10d":11,"nbdfbc5b12515":31,"n65d3d46eaaf5":21,"n3bab96cc4fe4":52,"nf4043966b82e":16,"n858e4625ac49":24,"nc7fdba4e3ce0":24,"nf27cfcd979f7":115,"nd76110831499":23,"n2f9577cfd1ff":39,"n3a9cc66761e0":27,"nf39b857621b5":72,"nf22fec8592c7":19,"nc6e0642c0535":106,"n85326bf1fcc4":34,"n9b106a188f0a":33,"nf75e05934363":27,"n56600b0645ab":26,"n35cc0dadc978":45,"nbf42515c0834":20,"n271c9bfe034b":12,"na3680cc775e3":22,"n80ef119d7b95":34,"nbb966fe3bcab":52,"n92ff040fa60c":13,"n9f10b8f44685":11,"n5d85d06ee1af":21,"n4e372045b4e2":15,"n43acf7547737":88,"nd269131133c9":36,"ncafbc1a5a91f":56,"nda7b342cd3ea":10,"n88721f79ba75":15,"na0cdcfd7d016":42,"ncb34e5fcd2bc":27,"n5d3fa89d2046":21,"n52fc8be93145":60,"n4cff31050745":28,"nf66cfc88e36c":15,"n31176cdace31":13,"nc5f8523d920f":26,"n71a2cd67635d":22,"na6622f8af4fc":17,"n5cc04d4dabb0":76,"n0ee1a4637ecb":24,"n947ef91fd2a1":29,"n10ae791fb5b1":18,"n530f72070934":32,"ncc38557c3948":38,"n5aa1d2c65d0e":13,"n6f2f71d21ce4":7,"n5a07e7eec5f3":13,"nb789ad375ca5":7,"n4eb544e71acd":154,"n43cd17ea7bc2":11,"n8371664ce719":1,"n0702447b14d6":7,"nf6e066eb0e9e":10,"nf1f9e67e9ca5":2,"nbf46454d3622":9,"n0a5a7a1c8309":10,"nabaa5abc203c":46,"ncba7ec881972":21,"n5975bfb8f99b":149,"n3dee86037ec2":14,"n9023cdb8fdc7":22,"n3686119c7d73":42,"n939af1d4f00b":10,"n2f9d734da04e":16,"n0cee046e7e74":19,"n1a1a43be763d":17,"nc7ed2438c90d":20,"n63fe77270415":12,"n19567a7bb129":15,"nd273d9030e71":17,"nf5b49052cde7":46,"n2332207597bd":18,"n79aa43b32eb9":14,"n4703eb32a952":11};
+
+const A = [
+["n4703eb32a952","s8","","2026-11-12","Museの「スペース」で何ができる？天気・子どもの予定・サブスクの管理画面を作ってみました","335353379/rectangle_large_type_2_9d58e27cfbd68fb6eb891b1e15695924.png",0],
+["n79aa43b32eb9","s3","","2026-11-10","ChatGPT Images 2.6の「保存した参照画像」｜登録方法と@での呼び出し方","334540006/rectangle_large_type_2_885d48039215f1f52ab7824c5bcfc094.png",0],
+["n2332207597bd","s10","","2026-11-08","Museはなぜ「便利だけど怖い」のか。Metaへの不信は、Museより前からあった","333597386/rectangle_large_type_2_8e6968613731674f355c3619cd514f60.png",0],
+["nf5b49052cde7","s10","","2026-11-07","AIニュース 今週のまとめ｜画像・動画生成の更新と、ChatGPTの利用枠変更","332846303/rectangle_large_type_2_0f7f2fff6fc1496aea2fe52f6ba0c245.png",0],
+["n3dee86037ec2","s10","","2026-11-03","OpenAIの「28日間計画」が終了。毎日追っていた私が振り返る、改善と利用枠リセット","331601124/rectangle_large_type_2_f65dbd17d9bb3f5e770b93627261c790.png",0],
+["n9023cdb8fdc7","s8","","2026-10-31","【Muse】無料でどこまで使える？noteの下書きからAIの操作まで任せてみた","330412953/rectangle_large_type_2_38c7fe2422ad28d4b83312421e4b8ad2.png",0],
+["n3686119c7d73","s10","","2026-10-30","GPT-6.1 Terra登場、Siriが日本語で使えるように。AIに任せられる作業が広がる","329324391/rectangle_large_type_2_7a08fbe643ec67293a40a97def49fd14.png",0],
+["n939af1d4f00b","s2","14","2026-10-29","【AI用語図解シリーズ】#14 AIを支える「データ」の話、5語で丸わかり｜AI×情報編","284822862/rectangle_large_type_2_e0401552234ad7e6ffc06a157df7c94e.png",0],
+["n2f9d734da04e","s10","","2026-10-27","【速報】GPT-6.1 Terra登場。CodexとChatGPT Workで使える新モデルをチェック","328981398/rectangle_large_type_2_181e2daa3a5a1bbc5fd6069f017dfd83.png",0],
+["n0cee046e7e74","s8","","2026-10-24","Muse（ミューズ）が気になったので、これから使ってみます【紹介コードあり】","327948258/rectangle_large_type_2_14170513c460f1e6e0bf58b26a940411.png",0],
+["n1a1a43be763d","s1","6","2026-10-24","【AI入門】便利だからこそ、そのまま渡さない。AIで作る前のITリテラシー｜『ゼロからのAI』#6","327835503/rectangle_large_type_2_d2c67ecab6b3f51c6ef63db2cdfd7ae3.png",0],
+["nc7ed2438c90d","s8","","2026-10-20","AIで作ったWebサイトを公開する方法｜GitHub Pagesで公開・更新まで","325450231/rectangle_large_type_2_cf065329721622609a77d8e2d4cd3806.png",0],
+["n63fe77270415","s8","","2026-10-18","ChatGPTとClaudeで作業を引き継ぐ方法｜GitHubに「続き」を残す","325370975/rectangle_large_type_2_30a8e6cc1870bae91d3386eaa13ac2bc.png",0],
+["n19567a7bb129","s8","","2026-10-17","AIでAndroidアプリを作ってみる｜GitHub ActionsでAPKにするまで","325228308/rectangle_large_type_2_0a4cc999d717aa366ac2618a46d3d518.png",0],
+["nd273d9030e71","s8","","2026-10-15","GitHubの使い方を解説｜保存・公開・Actionsの確認からChatGPT・Claudeとの連携まで【これからの人向け】","324515490/rectangle_large_type_2_69fb8d82424d38780e299fbbe945c451.png",0],
+["nb9ecb8fcc4a3","s8","","2026-10-09","【ChatGPT】ClaudeとCodexの残量を通知に表示する｜AI検証 #3","322379447/rectangle_large_type_2_7bf587c68c63490eb398dcc52e711209.png",0],
+["n0c862e4ce02e","s2","13","2026-10-04","【AI用語図解シリーズ】#13 AIを\"つくる側\"で聞く専門用語5つ｜AI×情報編","284822734/rectangle_large_type_2_baa389cf93efe8571303e4a8619dc4b4.png",0],
+["nb3504c7fe232","s8","","2026-10-03","【Claude】再契約して試した、サイト・3Dマップ・動画｜制作ログ","320151898/rectangle_large_type_2_8b8e8d32703f4e18b076b02289f93a2e.png",0],
+["n0f243fde168a","s10","","2026-09-30","DevDayの25発表をPlus目線で読み解く","319067622/rectangle_large_type_2_5d6952a42f23c66f6ab688d1413cb0af.png",0],
+["nc75c08ce6b24","s10","","2026-09-29","Claudeを解約した直後に、Opus 5.5とSonnet 5.5が来た","318941079/rectangle_large_type_2_a121d0cb1996d53c8f88809e20c1ee48.png",0],
+["n549c7f4cf92b","s10","","2026-09-21","Astra、今どうする？枠・精度・リセットくる？","316001621/rectangle_large_type_2_e9297c066496221a6452a46101269c30.png",0],
+["n2d077cae28c2","s1","","2026-09-20","Claudeで何ができる？機能と用途を20項目で整理","315583869/rectangle_large_type_2_fae7e3c490e1e6b40d57d2737bdc2ae2.png",0],
+["nc43aaa966985","s2","12","2026-09-19","自分でAIを動かす時代の用語5つ","284806252/rectangle_large_type_2_e3602517f4d729f6b8c296facb2c35ab.png",0],
+["n33cd1427d229","s8","","2026-09-18","子どもの「どうしよう」に備えて、公式情報と相談先をまとめたサイトを作りました","314325945/rectangle_large_type_2_cfaad4f692a6fd6fb4efa3edec67a051.png",0],
+["n19dc054407b3","s1","","2026-09-16","ChatGPTで何ができる？機能と用途を20項目で整理","313542296/rectangle_large_type_2_ca693a9efa686fe6057bcbc94d11758c.png",0],
+["nfe4a31b4264f","s3","","2026-09-15","画像の色むらを消したい。「不透明度100％」でも直らなかった話｜『塗ってみる』#2","313701788/rectangle_large_type_2_c5d7a67e78d311bb0da9bb191a5f3c24.png",0],
+["ncb8c5d45125d","s1","","2026-09-14","Geminiで何ができる？仕事・学習・創作に使える機能と用途","313542940/rectangle_large_type_2_fb4ba0a59886942d11e61f143ec18dc5.png",0],
+["ne55b1f8ee10d","s2","11","2026-09-10","偽物を見抜けますか？情報時代に効くAI用語","284804741/rectangle_large_type_2_39ea672e504b27f69a8207d1b2222230.png",0],
+["nbdfbc5b12515","s11","","2026-09-09","noteの新ダッシュボード、5つの指標を実データで読み解く","312086464/rectangle_large_type_2_40c6a9522464a737a28c16d5b6a6ae0f.png",0],
+["n65d3d46eaaf5","s6","8","2026-09-06","対局と復習ができる将棋","312089518/rectangle_large_type_2_5032c1c225e7f2ec7655446e7c826db6.png",0],
+["n3bab96cc4fe4","s8","1","2026-09-02","LINEスタンプ量産ツール、工程を10に分けた記録｜『作ってみる』#1","312089811/rectangle_large_type_2_e1904bba3c48f08eb94a6e5b92682ea5.png",0],
+["nf4043966b82e","s5","","2026-08-29","AIイラストのポーズを選んでコピー300｜有料版［HTML版］","307985199/rectangle_large_type_2_75d9b9fb788d725348934fff32a5a2b4.png",500],
+["n858e4625ac49","s2","10","2026-08-28","つくる系AIツール3つ＋仕組み2つ","284803381/rectangle_large_type_2_dcdd77d2aaf6673b70cd97c8cb7bfc09.png",0],
+["nc7fdba4e3ce0","s1","5","2026-08-26","8種類の「面倒」から探す、AIに任せられる事","307082940/rectangle_large_type_2_a081685ee859572c18f3783f46afb29c.png",0],
+["nf27cfcd979f7","s5","","2026-08-21","AIイラストのポーズを選んでコピー｜無料版［WEB版］","305556414/rectangle_large_type_2_81d320a05876d4a241d2efa37d8b5002.png",0],
+["nd76110831499","s4","","2026-08-18","テーマ1行で8体のマスコットが揃うプロンプト全文","304739236/rectangle_large_type_2_10d7bc13aaa84991586621b65045f1dc.png",0],
+["n2f9577cfd1ff","s1","4","2026-08-15","進化したAIはもう間違えない？ハルシネーションの現在地","303597914/rectangle_large_type_2_7927bdee312ad6d967da05b068b4705c.png",0],
+["n3a9cc66761e0","s12","","2026-08-13","フォロワー様200名。いつもありがとうございます","303050729/rectangle_large_type_2_6f283b0665b1d1d43743d514298c3b8d.png",0],
+["nf39b857621b5","s3","","2026-08-12","6枚でわかる画像出力60選｜実例つき","302570326/rectangle_large_type_2_6812d09470030422b569a6443ef32a05.png",0],
+["nf22fec8592c7","s2","9","2026-08-11","AIの「クセ」と「これから」がわかる用語5つ","284803233/rectangle_large_type_2_965168678de83f5d6768b2dd39dca5ce.png",0],
+["nc6e0642c0535","s3","","2026-08-09","絵柄編｜絵柄の種類と生成方法を整理","301654602/rectangle_large_type_2_81591a7217d29ab7a4ff6b7cc50deb54.png",0],
+["n85326bf1fcc4","s10","","2026-07-30","ChatGPT・Claude・Geminiの最新を整理｜最近のAIニュース","298719955/rectangle_large_type_2_7d6b56bc74991ff504139fc4760e227c.png",0],
+["n9b106a188f0a","s7","","2026-07-28","答えの器を先に決める出力形式100選","297096593/rectangle_large_type_2_0ff4760de7158e9b2ad8b1bc9c150b74.png",0],
+["nf75e05934363","s7","","2026-07-26","曖昧な言葉で頼んでいませんか。依頼100選","297090377/rectangle_large_type_2_0ef7fc2e8ed45b81e25399c72ebbc663.png",0],
+["n56600b0645ab","s7","","2026-07-24","察してくれないAIに渡す前提と制約100","297035806/rectangle_large_type_2_a08010f4273573d020eb320eaf7cdb90.png",0],
+["n35cc0dadc978","s7","","2026-07-20","しっくりこない返事が深くなる人格インストール100選","295879514/rectangle_large_type_2_f5f90b15bf515dacb9cfe1f382e9d522.png",0],
+["nbf42515c0834","s2","8","2026-07-19","AIを安全に使いこなす用語5つ","284802706/rectangle_large_type_2_2731e6850bc523712e95d51cdc90a71b.png",0],
+["n271c9bfe034b","s10","","2026-07-17","SNSで見た「AIのお墨付き」に感じた違和感の話","294983534/rectangle_large_type_2_b63b88702537b8b9acad4a5f4e8907ab.png",0],
+["na3680cc775e3","s12","","2026-07-14","「#AIと始めてみた」関連の抽選に当選しました","294356852/rectangle_large_type_2_82ddd0da7224e458596b7a8870178921.png",0],
+["n80ef119d7b95","s10","","2026-07-12","noteに届く「本人確認して」コメントは偽物です","293718567/rectangle_large_type_2_c1b3898c98e42e2be48e39314e6e9547.png",0],
+["nbb966fe3bcab","s1","3","2026-07-12","避けては通れない、相手と自分を守る権利の話","293289676/rectangle_large_type_2_573d5a55c744c2be3cf650e59f02158c.png",0],
+["n92ff040fa60c","s6","7","2026-07-11","エクリプス・ハンター","293289798/rectangle_large_type_2_9b8370ae8cdfc28084a56476f1389850.png",0],
+["n9f10b8f44685","s6","6","2026-07-11","ぷかぷか！つりぼり","291606182/rectangle_large_type_2_ee9c8a5f0acc2ec7f0fb81b663284801.png",0],
+["n5d85d06ee1af","s2","7","2026-07-10","AIが世界を読み取る仕組み5つ","292419418/rectangle_large_type_2_ff41c1b425399bdce846a93a22ef4ebd.png",0],
+["n4e372045b4e2","s12","","2026-07-08","久々のnote更新","292336234/rectangle_large_type_2_dee9e4d650dbe2850c11ed62423ee900.png",0],
+["n43acf7547737","s3","","2026-07-01","AIイラストを“じゃみじゃみ”させないための考え方と直し方","290378615/rectangle_large_type_2_038f50f612f5e5863f065ae38b1f8faa.png",0],
+["nd269131133c9","s10","","2026-07-01","Sonnet 4.6からSonnet 5にアップデート","290411508/rectangle_large_type_2_c57fdc4f2add07f3862aa46063457360.png",0],
+["ncafbc1a5a91f","s1","2","2026-06-29","まず何から始めればいい？AIの全体像をつかむ","289760710/rectangle_large_type_2_0c33cea13d44a53a517075085c68d20a.png",0],
+["nda7b342cd3ea","s9","","2026-06-28","YouTubeの「ながら見」が快適になる多機能PiP拡張｜YouTube PiP Pro","289436376/rectangle_large_type_2_dbef8187dff67bc26cea713aeb7c8f05.png",650],
+["n88721f79ba75","s2","6","2026-06-27","AIの“エンジンルーム”をのぞく用語5つ","284802325/rectangle_large_type_2_e96355b859cb29dfaa6a4531f697725b.png",0],
+["na0cdcfd7d016","s4","","2026-06-25","SNSアイコンにもなる旅の動物ステッカー｜10種配布","288402984/rectangle_large_type_2_a3ca1874cfbb74a1f78a0028375306fc.png",0],
+["ncb34e5fcd2bc","s3","","2026-06-24","口鼻編｜口と鼻の描き分けを5枚の図解で整理","287835959/rectangle_large_type_2_011bcc0c2210d8d0103fddb68a8b6caf.png",0],
+["n5d3fa89d2046","s1","1","2026-06-21","AI入門・これから始める人へ","287235285/rectangle_large_type_2_2947b744a59952ac53fa318dfd2065b3.png",0],
+["n52fc8be93145","s11","","2026-06-21","note×AI発信者向け｜人気テーマ9分野を分析","287260237/rectangle_large_type_2_74e56b083b518e8b5b2aa15fa44b73fa.png",0],
+["n4cff31050745","s2","5","2026-06-20","AIの「学び方」がわかる用語5つ","284794985/rectangle_large_type_2_0eecc0f8e13ac0f7e7fcce088dd7dd93.png",0],
+["nf66cfc88e36c","s12","","2026-06-19","フォロワー100人。読んでくださるみなさまに、ただただ感謝です","286289605/rectangle_large_type_2_6d854920c561daf4e1d2e62907ef64a7.png",0],
+["n31176cdace31","s6","5","2026-06-17","STARBLAST（改良版）","286113587/rectangle_large_type_2_f99d69ebdc32f35ff12e2b1c00630af3.png",0],
+["nc5f8523d920f","s8","","2026-06-17","Claudeのスキルを20個運用してわかった、AIに任せる範囲","286103587/rectangle_large_type_2_308530e2e2987e5bac049d81f1b87b0f.png",0],
+["n71a2cd67635d","s4","","2026-06-15","まぶしい海辺のまちを箱庭に｜アイソメリゾートポスター","285736551/rectangle_large_type_2_766aac63357c78eb287fc0b4b94e6669.png",0],
+["na6622f8af4fc","s10","","2026-06-13","Claude Fable 5／Mythos 5が全面停止｜米政府の輸出規制指令で","285027128/rectangle_large_type_2_2143790b29578d211684cdf5dc24f439.png",0],
+["n5cc04d4dabb0","s2","4","2026-06-12","AIの裏側がわかる用語5つ","284687942/rectangle_large_type_2_54e455622845ae637c7b2060dfc9b819.png",0],
+["n0ee1a4637ecb","s6","4","2026-06-11","クロの大冒険","284354473/rectangle_large_type_2_2de630edb6d398db4e53781ce04b6cb6.png",0],
+["n947ef91fd2a1","s7","","2026-06-08","AIに「ペルソナ設定」は必要？効く役割・効かない肩書き","283645120/rectangle_large_type_2_479cea87802c1e4ff0874c9f1014655e.png",0],
+["n10ae791fb5b1","s6","3","2026-06-07","いきものあてっこ","283188727/rectangle_large_type_2_435fbeeee3be6b1f88dc8ed191758933.png",0],
+["n530f72070934","s10","","2026-06-06","生成AI、今おさえたい5つの流れ｜2026年6月のまとめ","283083407/rectangle_large_type_2_90242cc3b68edbe6bbb5c34503887506.png",0],
+["ncc38557c3948","s4","","2026-06-04","推しキャラぎゅうぎゅう壁紙｜参照画像1枚で作る","282271964/rectangle_large_type_2_a2b5a935a146d63c415facc1c0462208.png",0],
+["n5aa1d2c65d0e","s10","","2026-06-03","ある日突然、Threadsが使えなくなったので記録しておく","281948835/rectangle_large_type_2_fa5ebdf83d5711189f49feb8d68fa35b.png",0],
+["n6f2f71d21ce4","s6","2","2026-06-02","Reversi","281794827/rectangle_large_type_2_de759bfbc3529404b9b30bf20d7b1689.jpeg",0],
+["n5a07e7eec5f3","s2","3","2026-05-30","AIのしくみが見えてくる用語5つ","278449483/rectangle_large_type_2_095fae2f5f3f2ebda3bc8388c301568d.png",0],
+["nb789ad375ca5","s10","","2026-05-30","Claude Opus 4.8で変わった4つのこと","280752364/rectangle_large_type_2_51b2f5fa6666c71324b1d102f6426593.png",0],
+["n4eb544e71acd","s3","","2026-05-28","目編｜目の描き分けを4枚のマップで整理","280157439/rectangle_large_type_2_e6aa5c279ac4377e2b331614c3f2ae1f.jpeg",0],
+["n43cd17ea7bc2","s6","1","2026-05-25","Claudeで作ったゲーム、お子さんに遊ばせてあげてください","279449844/rectangle_large_type_2_773d41de40ebddc033145e84a9183774.png",0],
+["n8371664ce719","s9","","2026-05-22","Chrome拡張の入れ方ガイド（ストア非公開版）","278509311/rectangle_large_type_2_b2f1b3a77d65464a5032276656abc417.png",0],
+["n0702447b14d6","s2","2","2026-05-21","知っておくと一歩先に行けるAI用語5つ","278215094/rectangle_large_type_2_d39ae481e47cc005b2d6d6fe580d5a3f.png",0],
+["nf6e066eb0e9e","s4","","2026-05-18","中華レトロ×マスコット×ストリートロゴを生成するプロンプト","277058002/rectangle_large_type_2_beda3e26badfa6fbd795d98ca1bf715f.png",0],
+["nf1f9e67e9ca5","s4","","2026-05-16","「ダメ」が刺さらない子に、4コマ漫画で伝えるプロンプト","276605047/rectangle_large_type_2_98da7dc5f78ab01e551a00f29b784625.png",0],
+["nbf46454d3622","s2","1","2026-05-15","AI初心者が押さえる頻出用語7つ","276213940/rectangle_large_type_2_45e3e8eacccf64518ed7de8a97090906.png",0],
+["n0a5a7a1c8309","s8","","2026-05-12","服のサイズ迷子を卒業したくて、Geminiでアプリをつくってみた話","275408017/rectangle_large_type_2_80b2ec4b52d551b26bad97dd73384274.png",0],
+["nabaa5abc203c","s12","","2026-05-12","深夜に、noteをはじめました｜更新版","281385416/rectangle_large_type_2_6661524c360c1efe0c10cd121e526592.png",0],
+["ncba7ec881972","s11","","","育児・日常発信者向け｜人気テーマ9分野","",0]
+];
+
+SERIES.forEach(s => { const [, c, h] = s.cup.split(" "); s.h = +h; s.tc = Math.min(.05, +c * .5).toFixed(3); });
+const S = Object.fromEntries(SERIES.map(s => [s.id, s]));
+const ARTICLES = A.map(([key, series, ep, date, title, img, price]) => ({
+  key, series, ep, date, title, price, likes: LIKE_COUNTS[key] ?? null,
+  img: img ? IMG + img + "?width=640" : "",
+  url: "https://note.com/shinya_latte/n/" + key
+}));
+const byDateDesc = (a, b) => (b.date || "0").localeCompare(a.date || "0");
+ARTICLES.sort(byDateDesc);
+ARTICLES.forEach(a => {
+  const same = ARTICLES.filter(x => x.series === a.series);
+  a.no = same.length - same.indexOf(a);
+});
+const FLIGHT = [
+  {key:"n4eb544e71acd", note:"AIイラストの目を、4枚のマップで描き分ける"},
+  {key:"n43acf7547737", note:"ざらついた画像を、原因から直す"},
+  {key:"n5cc04d4dabb0", note:"AIの裏側で動いている仕組みを、用語で知る"}
+];
+
+/* ---------- image slots ----------
+   Put PNG files with these exact names in the assets/ folder next to this page.
+   Any file that exists replaces the drawn latte art; missing files keep the drawing.
+   hero-owl.png / cup-s1.png ... cup-s12.png / owl-mascot.png / ogp.png */
+const ASSET_DIR = "assets/";
+const ASSET_VER = "?v=10";   // change the number after replacing images, to skip the browser cache
+const HAS = {};
+function probe(name) {
+  return new Promise(res => {
+    const i = new Image();
+    i.onload = () => { HAS[name] = true; res(true); };
+    i.onerror = () => res(false);
+    i.src = ASSET_DIR + name + ".png" + ASSET_VER;
+  });
+}
+function loadAssets() {
+  probe("owl-mascot").then(ok => {
+    if (!ok) return;
+    const img = $("#mascotImg"); img.src = ASSET_DIR + "owl-mascot.png" + ASSET_VER; img.hidden = false;
+  });
+  Promise.all(SERIES.map(s => probe("cup-" + s.id))).then(r => {
+    if (r.some(Boolean)) { renderMenu(); renderFlight(); renderShelves(); renderList(); }
+  });
+}
+
+/* ---------- latte art generator ---------- */
+const FOAM = "var(--foam)";
+const crema = (h, l = "var(--crema-l)") => `oklch(${l} .085 ${h})`;
+function artPaths(kind, h) {
+  const dark = `oklch(28% .05 ${h})`;
+  switch (kind) {
+    case "heart": return `<path d="M50 72 C 30 60, 26 40, 38 34 C 45 31, 50 37, 50 43 C 50 37, 55 31, 62 34 C 74 40, 70 60, 50 72 Z" fill="${FOAM}"/><path d="M50 43 L50 74" stroke="${dark}" stroke-width="1.4" opacity=".55"/>`;
+    case "tulip": return [26, 40, 54].map((y, i) => `<path d="M${33 + i * 2} ${y + 12} C ${33 + i * 2} ${y - 2}, ${67 - i * 2} ${y - 2}, ${67 - i * 2} ${y + 12} C ${60 - i} ${y + 7}, ${40 + i} ${y + 7}, ${33 + i * 2} ${y + 12} Z" fill="${FOAM}"/>`).join("") + `<path d="M50 30 L50 80" stroke="${dark}" stroke-width="1.4" opacity=".6"/>`;
+    case "rosetta": {
+      let s = "";
+      for (let i = 0; i < 8; i++) { const y = 24 + i * 6.5, w = 22 - i * 2.2; s += `<path d="M${50 - w} ${y + 5} Q 50 ${y - 5} ${50 + w} ${y + 5} Q 50 ${y + 1} ${50 - w} ${y + 5} Z" fill="${FOAM}"/>`; }
+      return s + `<path d="M50 22 L50 82" stroke="${dark}" stroke-width="1.3" opacity=".6"/>`;
+    }
+    case "leaf": return `<path d="M50 20 C 72 38, 72 62, 50 82 C 28 62, 28 38, 50 20 Z" fill="${FOAM}"/>` + [34, 44, 54, 64].map(y => `<path d="M50 ${y + 6} L${38 + (y - 34) / 5} ${y} M50 ${y + 6} L${62 - (y - 34) / 5} ${y}" stroke="${dark}" stroke-width="1.2" opacity=".5" fill="none"/>`).join("") + `<path d="M50 24 L50 84" stroke="${dark}" stroke-width="1.2" opacity=".6"/>`;
+    case "chain": return [28, 40, 51, 60, 67].map((y, i) => { const r = 9 - i * 1.4; return `<path d="M50 ${y + r} C ${50 - r * 1.6} ${y + r * .2}, ${50 - r * 1.2} ${y - r}, 50 ${y - r * .3} C ${50 + r * 1.2} ${y - r}, ${50 + r * 1.6} ${y + r * .2}, 50 ${y + r} Z" fill="${FOAM}"/>`; }).join("") + `<path d="M50 20 L50 80" stroke="${FOAM}" stroke-width="1.6"/>`;
+    case "rings": return [26, 20, 14, 8].map((r, i) => `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${FOAM}" stroke-width="${3.4 - i * .4}"/>`).join("") + `<circle cx="50" cy="50" r="3" fill="${FOAM}"/>`;
+    case "spiral": {
+      let d = "M50 50"; for (let t = 0; t <= 6 * Math.PI; t += .2) { const r = 1.5 + t * 1.45; d += ` L${(50 + r * Math.cos(t)).toFixed(1)} ${(50 + r * Math.sin(t)).toFixed(1)}`; }
+      return `<path d="${d}" fill="none" stroke="${FOAM}" stroke-width="3" stroke-linecap="round"/>`;
+    }
+    case "pinwheel": return [0, 90, 180, 270].map(r => `<path transform="rotate(${r} 50 50)" d="M50 50 C 50 36, 58 24, 70 26 C 66 36, 60 44, 50 50 Z" fill="${FOAM}"/>`).join("") + `<circle cx="50" cy="50" r="4" fill="${FOAM}"/>`;
+    case "wave": return [34, 44, 54, 64].map((y, i) => `<path d="M${22 + i} ${y} C 32 ${y - 7}, 40 ${y + 7}, 50 ${y} S 68 ${y - 7}, ${78 - i} ${y}" fill="none" stroke="${FOAM}" stroke-width="3" stroke-linecap="round"/>`).join("");
+    case "etch": return `<circle cx="50" cy="50" r="12" fill="${FOAM}"/>` + Array.from({length: 10}, (_, i) => `<path transform="rotate(${i * 36} 50 50)" d="M50 38 C 53 30, 47 26, 50 20" fill="none" stroke="${FOAM}" stroke-width="2.4" stroke-linecap="round"/>`).join("") + `<circle cx="50" cy="50" r="5" fill="${dark}" opacity=".5"/>`;
+    case "moon": return `<path d="M54 23 A 27 27 0 0 0 54 77 A 36 36 0 0 1 54 23 Z" fill="${FOAM}"/><circle cx="66" cy="34" r="2.2" fill="${FOAM}"/><circle cx="72" cy="46" r="1.6" fill="${FOAM}"/>`;
+    case "owl": return `<path d="M32 36 L36 24 L43 32 Q 50 30 57 32 L64 24 L68 36 C 74 50, 70 70, 50 78 C 30 70, 26 50, 32 36 Z" fill="${FOAM}"/><circle cx="42" cy="44" r="7" fill="${dark}"/><circle cx="58" cy="44" r="7" fill="${dark}"/><circle cx="43" cy="43" r="2" fill="${FOAM}"/><circle cx="59" cy="43" r="2" fill="${FOAM}"/><path d="M47 52 L50 57 L53 52 Z" fill="${dark}"/>`;
+  }
+  return "";
+}
+function cupSVG(s, rot = 0, cls = "") {
+  if (HAS["cup-" + s.id]) return `<img class="${cls} cupimg" src="${ASSET_DIR}cup-${s.id}.png${ASSET_VER}${s.id === "s10" ? "&repair=1" : ""}" alt="" loading="lazy" decoding="async" style="--r:${Math.round(rot / 3)}deg">`;
+  const id = "c" + Math.random().toString(36).slice(2, 8);
+  return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <defs><clipPath id="${id}"><circle cx="50" cy="50" r="29"/></clipPath></defs>
+    <circle cx="51.5" cy="53" r="46" fill="#000" opacity="var(--shade)"/>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="var(--fg)" stroke-opacity=".16" stroke-width=".8"/>
+    <rect x="80" y="45" width="18" height="10" rx="5" fill="var(--porcelain)" stroke="var(--line-strong)" stroke-width=".6"/>
+    <circle cx="50" cy="50" r="36" fill="var(--porcelain)" stroke="var(--line-strong)" stroke-width=".6"/>
+    <circle cx="50" cy="50" r="31" fill="oklch(${s.cup})"/>
+    <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/>
+    <g clip-path="url(#${id})"><g transform="rotate(${rot} 50 50)">${artPaths(s.art, s.h)}</g></g>
+  </svg>`;
+}
+
+/* ---------- rendering ---------- */
+let mood = "all", query = "", listLimit = 24, articleSort = "newest";
+const $ = sel => document.querySelector(sel);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate = d => d ? d.replace(/-/g, ".") : "日付未取得";
+const isNew = d => d && (new Date(TODAY) - new Date(d)) / 864e5 <= 7;
+const rotFor = a => ((a.no * 47) % 60) - 30;
+const epLabel = a => a.ep ? "#" + a.ep : "No." + String(a.no).padStart(2, "0");
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
+const seriesVisible = s => mood === "all" || s.goal === mood;
+
+function imgTag(a) { return `<span class="thumb-empty">サムネイル未取得</span>` + (a.img ? `<img alt="${esc(a.title)}" loading="lazy" decoding="async" data-src="${a.img}">` : ""); }
+function wireImages(root) {
+  root.querySelectorAll("img[data-src]").forEach(img => {
+    img.addEventListener("load", () => img.parentElement.classList.add("has-thumbnail"), {once: true});
+    img.addEventListener("error", () => img.remove(), {once: true});
+    img.src = img.dataset.src; img.removeAttribute("data-src");
+  });
+}
+
+function cardHTML(a) {
+  const s = S[a.series];
+  return `<a class="card" href="${a.url}" target="_blank" rel="noopener">
+    <div class="art" style="--h:${s.h};--tile-c:${s.tc}">
+      ${imgTag(a)}
+    </div>
+    <div>
+      <h3>${esc(a.title)}</h3>
+      <p class="meta"><time>${fmtDate(a.date)}</time>${a.likes !== null ? `<span class="likes">♡ ${a.likes} スキ</span>` : ""}${a.price ? `<span class="price">¥${a.price}</span>` : ""}${isNew(a.date) ? `<span class="new">New</span>` : ""}</p>
+    </div>
+  </a>`;
+}
+
+function featureHTML(a, label = "この棚の最新") {
+  const s = S[a.series];
+  return `<a class="feature" href="${a.url}" target="_blank" rel="noopener">
+    <div class="art" style="--h:${s.h};--tile-c:${s.tc}">
+      ${imgTag(a)}
+    </div>
+    <div class="body">
+      <div>
+        <div class="kick"><span class="label">${esc(label)}</span>${isNew(a.date) ? `<span class="new">New</span>` : ""}${a.price ? `<span class="price">¥${a.price}</span>` : ""}</div>
+        <h3>${esc(a.title)}</h3>
+      </div>
+      <div class="go"><time class="mono">${fmtDate(a.date)}</time><span style="display:flex;align-items:center;gap:8px">記事を開く ${arrow}</span></div>
+    </div>
+  </a>`;
+}
+
+function rowHTML(a) {
+  const s = S[a.series];
+  const price = a.price ? `<span class="price">¥${a.price}</span>` : "";
+  return `<li class="row"><a href="${a.url}" target="_blank" rel="noopener">
+    ${cupSVG(s, rotFor(a), "cupico")}
+    <div style="min-width:0"><h3>${esc(a.title)}${price}</h3><div class="sm"><span class="mono">${fmtDate(a.date)}</span><span>${esc(s.name)}</span></div></div>
+    <span class="col-s">${esc(s.name)}</span>
+    <span class="col-d">${fmtDate(a.date)}</span>
+  </a></li>`;
+}
+
+
+function renderTicker() {
+  const items = ARTICLES.slice(0, 8).map(a => `<a href="${a.url}" target="_blank" rel="noopener"><span class="mono">${fmtDate(a.date)}</span>${esc(a.title)}</a>`).join("");
+  $("#ticker").innerHTML = items + items.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
+}
+
+function renderMoods() {
+  $("#moods").innerHTML = MOODS.map(m => `<button class="mood" type="button" data-mood="${m.id}" aria-pressed="${m.id === mood}">${esc(m.label)}</button>`).join("");
+}
+
+const BANNER_ALT = {"s1": "初心者がAIを始める。フクロウが小さな親しみやすいロボットに手を振って挨拶し、最初の低い一段の階段へ片足を踏み出す。ロボットとフクロウをはっきり二者として見せる。", "s2": "フクロウが指示棒で大きな図解ボードを教える。ボードには簡単な丸・四角・つながる線の図だけ。教師のような動作で図を見る視線。", "s3": "フクロウがイーゼルのキャンバスに筆で大きな目のスケッチを描く。もう片方の手はパレットを持つ。学びながら描く具体的動作。", "s4": "フクロウが同じ写真カード二枚を複製し、片方をタブレット画面に差し込む。二枚のカードは同じ単純な山と太陽の絵。コピーする動作を明快に。", "s5": "フクロウが片脚を上げて両翼を広げた元気なポーズを実演する。隣の選択ボードに異なる三つの小さなフクロウのポーズシルエット。", "s6": "大きなフクロウと小さな同系統の子どもフクロウが並んでゲームコントローラーを持つ。二人で協力して楽しそうに遊び、背後に簡単なゲーム画面。", "s7": "フクロウが小さなロボットに話しかけながら、チェック済みの三行の依頼カードを渡す。吹き出しには三つの丸だけで文字なし。わかりやすい依頼のやり取り。", "s8": "フクロウが作業台で大きな歯車と三つのブロックを組み合わせて、小さな道具を組み立てる。手には小さなスパナ。ものづくりとつながる仕組み。", "s9": "フクロウが巨大なシンプルなブラウザウィンドウへパズルの一片をはめ込む。ウィンドウの上部に丸三つ、中央は大きなパズル枠。拡張機能を足す動作。", "s10": "フクロウが新聞を片手で読み、もう片方で盾を持つ。新聞は写真枠と短い線だけで文字なし。盾には大きなチェック記号。ニュースを知って安全を確かめる。", "s11": "フクロウが大きなノートに鉛筆で書き、ひらめいた顔で空中の電球を見上げる。小さな付箋二枚とアイデアの道具。", "s12": "フクロウが柔らかい椅子でくつろぎ、片手に開いた本、片手にカフェラテ。ゆったりしたポーズ。小さな月と暖かな読書灯。"};
+function bannerHTML(s, cls) { return `<img class="${cls}" src="assets/banner-${s.id}.png?v=14" width="2048" height="683" alt="${esc(BANNER_ALT[s.id])}" loading="lazy" decoding="async">`; }
+
+function renderMenu() {
+  const order = [...SERIES].sort((x, y) => seriesVisible(y) - seriesVisible(x));
+  $("#menuList").innerHTML = order.map(s => {
+    const n = ARTICLES.filter(a => a.series === s.id).length;
+    return `<a class="menu-item${seriesVisible(s) ? "" : " dim"}" href="#${s.id}">
+      ${bannerHTML(s, "menu-banner")}
+      ${cupSVG(s, -12, "cupico")}
+      <div class="nm"><h3>${esc(s.name)}</h3><small><em class="drink">${esc(s.en)}</em>${esc(s.sub)}</small></div>
+      <span class="qty">${n}<small>杯</small></span>
+    </a>`;
+  }).join("");
+}
+
+function renderFlight() {
+  const el = $("#flight");
+  const kanji = ["一", "二", "三"];
+  el.innerHTML = FLIGHT.map((f, i) => {
+    const a = ARTICLES.find(x => x.key === f.key); const s = S[a.series];
+    return `<a class="flight-card" href="${a.url}" target="_blank" rel="noopener">
+      <div class="flight-no"><b>${kanji[i]}</b><span>${esc(s.name)}</span></div>
+      <div>
+        <div class="art">${imgTag(a)}</div>
+        <h3>${esc(a.title)}</h3>
+        <p>${esc(f.note)}</p>
+      </div>
+    </a>`;
+  }).join("");
+  wireImages(el);
+}
+
+function renderShelves() {
+  const el = $("#shelves");
+  el.innerHTML = SERIES.filter(seriesVisible).map(s => {
+    const items = ARTICLES.filter(a => a.series === s.id);
+    const hasEp = items.some(a => a.ep);
+    const latest = items[0];
+    const rest = items.slice(1);
+    const ordered = hasEp ? [...rest].sort((a, b) => (+b.ep || 0) - (+a.ep || 0) || byDateDesc(a, b)) : rest;
+    return `<section class="shelf" id="${s.id}" aria-labelledby="h-${s.id}">
+      ${bannerHTML(s, "shelf-banner")}
+      <div class="spine">${cupSVG(s, 0, "cupico")}<h2 id="h-${s.id}">${esc(s.name).replace("AI", '<span class="tcu">AI</span>')}</h2></div>
+      <div class="shelf-main">
+        <div class="shelf-head">
+          <div class="intro"><span class="latin">${esc(s.en)}</span><p>${esc(s.sub)}　${esc(s.catch)}</p></div>
+          <div class="shelf-tools"><span class="qty-line">${items.length}<small>杯</small></span><button class="linkbtn" type="button" data-sheet="${s.id}">一覧で見る ${arrow}</button></div>
+        </div>
+        ${featureHTML(latest)}
+        ${ordered.length ? `<div class="rail-wrap"><div class="rail" aria-label="${esc(s.name)}のほかの記事">${ordered.map(cardHTML).join("")}</div></div>` : ""}
+      </div>
+    </section>`;
+  }).join("");
+  wireImages(el);
+}
+
+function byLikesDesc(a, b) {
+  return (b.likes ?? -1) - (a.likes ?? -1) || byDateDesc(a, b);
+}
+function filteredList() {
+  const q = query.trim().toLowerCase();
+  return ARTICLES.filter(a => {
+    const s = S[a.series];
+    if (!seriesVisible(s)) return false;
+    return !q || (a.title + " " + s.name + " " + s.sub).toLowerCase().includes(q);
+  }).sort(articleSort === "likes" ? byLikesDesc : byDateDesc);
+}
+function renderList() {
+  const items = filteredList(); const shown = items.slice(0, listLimit);
+  $("#list").innerHTML = shown.length ? shown.map(a => `<li>${cardHTML(a)}</li>`).join("") :
+    `<li class="empty">「${esc(query)}」に合う記事は見つかりませんでした。別の言葉にするか、気分を「ぜんぶ見る」に戻してください。</li>`;
+  wireImages($("#list"));
+  $("#found").textContent = `${items.length}杯が見つかりました`;
+  $("#listMore").hidden = items.length <= listLimit;
+  $("#listMore").textContent = `もっと見る（残り${items.length - listLimit}杯）`;
+}
+
+/* ---------- sheet ---------- */
+let lastFocus = null;
+function openSheet(id) {
+  const s = S[id]; const items = ARTICLES.filter(a => a.series === id);
+  $("#sheetIco").innerHTML = cupSVG(s, 0, "cupico");
+  $("#sheetTitle").textContent = s.name;
+  $("#sheetSub").textContent = `${s.sub}　${items.length}杯・新しい順`;
+  $("#sheetList").innerHTML = items.map(a => `<li>${cardHTML(a)}</li>`).join("");
+  wireImages($("#sheetList"));
+  lastFocus = document.activeElement;
+  $("#scrim").hidden = false; $("#sheet").hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => { $("#scrim").classList.add("show"); $("#sheet").classList.add("show"); }));
+  document.body.style.overflow = "hidden";
+  $("#sheetClose").focus();
+}
+function closeSheet() {
+  $("#scrim").classList.remove("show"); $("#sheet").classList.remove("show");
+  document.body.style.overflow = "";
+  setTimeout(() => { $("#scrim").hidden = true; $("#sheet").hidden = true; }, 380);
+  if (lastFocus) lastFocus.focus();
+}
+
+/* ---------- grain ---------- */
+(function grain() {
+  try {
+    const c = document.createElement("canvas"); c.width = c.height = 160;
+    const x = c.getContext("2d"); const d = x.createImageData(160, 160);
+    for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    x.putImageData(d, 0, 0);
+    document.documentElement.style.setProperty("--noise", `url(${c.toDataURL()})`);
+  } catch (_) {}
+})();
+
+/* ---------- events ---------- */
+$("#moods").addEventListener("click", e => {
+  const b = e.target.closest(".mood"); if (!b) return;
+  mood = b.dataset.mood; listLimit = 24;
+  try { localStorage.setItem("sl-mood", mood); } catch (_) {}
+  renderMoods(); renderMenu(); renderShelves(); renderList();
+});
+document.addEventListener("click", e => { const b = e.target.closest("[data-sheet]"); if (b) openSheet(b.dataset.sheet); });
+$("#q").addEventListener("input", e => { query = e.target.value; listLimit = 24; renderList(); });
+$("#articleSort").addEventListener("change", e => { articleSort = e.target.value; listLimit = 24; renderList(); });
+$("#likesUpdated").textContent = `スキ数は${LIKES_UPDATED}確認時点。現在の数はnoteの記事で確認できます。`;
+$("#listMore").addEventListener("click", () => { listLimit += 24; renderList(); });
+$("#scrim").addEventListener("click", closeSheet);
+$("#sheetClose").addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
+
+try { const m = localStorage.getItem("sl-mood"); if (m && MOODS.some(x => x.id === m)) mood = m; } catch (_) {}
+renderTicker(); renderMoods(); renderMenu(); renderFlight(); renderShelves(); renderList();
+loadAssets();
+</script>
+
+</body>
+</html>
