@@ -234,13 +234,16 @@ html:has(dialog[open]){overflow:hidden}
  .quick button{border-radius:10px;flex:none;gap:5px;font-size:14px;font-weight:600;min-height:44px;padding:0 14px;white-space:nowrap}
  .quick>button{background:var(--ink);color:var(--paper)}
  .quick .ico{width:17px}
- #shortcuts{display:grid;grid-template-columns:auto auto auto auto auto;flex:1;gap:6px;padding:4px 0;overflow:auto;scrollbar-width:none}
- #shortcuts button{padding-inline:7px}
- #shortcuts button:nth-child(n+6){display:none}
+ .quick-rail{position:relative;flex:1;min-width:0}
+ #shortcuts{display:flex;gap:6px;padding:4px 18px 4px 0;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}
  #shortcuts::-webkit-scrollbar{display:none}
- #shortcuts button{background:var(--tint)}
+ #shortcuts button{flex:0 0 auto;min-width:44px;padding-inline:9px;background:var(--tint)}
  #shortcuts button:focus-visible{outline-offset:-3px}
  #shortcuts button[aria-pressed=true]{background:var(--accent);color:var(--fixed)}
+ .rail-more{display:none;position:absolute;right:0;inset-block:4px;align-items:center;justify-content:flex-end;width:27px;background:linear-gradient(90deg,transparent,var(--paper) 79%);color:var(--sub);pointer-events:none}
+ .rail-more .ico{width:13px}
+ .quick-rail[data-more] .rail-more{display:flex}
+ @media(pointer:fine){#shortcuts{scrollbar-width:thin}#shortcuts::-webkit-scrollbar{display:block;height:6px}}
  .toolbar{height:49px}
  #list{margin-top:20px;gap:26px 16px}
  #list.featured li:first-child .card{grid-template-columns:1fr 1fr}
@@ -250,7 +253,6 @@ html:has(dialog[open]){overflow:hidden}
  #articleSort{gap:20px}
  .nav .ext:hover,.quick>button:hover{background:var(--ink);color:var(--paper)}
 }
-@media(max-width:670px){#shortcuts{grid-template-columns:auto auto auto auto} #shortcuts button:nth-child(n+5){display:none}}
 @media(max-width:590px){
  :root{--pad:clamp(14px,4.4vw,22px)}
  .brand{width:clamp(91px,27vw,140px)}
@@ -274,8 +276,6 @@ html:has(dialog[open]){overflow:hidden}
  #q::placeholder{font-size:14px}
  .quick{margin-bottom:10px}
  .quick button{font-size:13px;padding-inline:10px}
- #shortcuts{grid-template-columns:auto auto auto}
- #shortcuts button:nth-child(n+4){display:none}
  .toolbar{gap:11px}
  #articleSort{gap:16px}
  #articleSort button{font-size:15px}
@@ -408,7 +408,11 @@ try{if(localStorage.getItem("sl-theme")==="dark")document.documentElement.datase
    </div>
    <div class="quick">
     <button data-open="topics"><svg class="ico i-filter" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"/></svg>テーマ</button>
-    <div id="shortcuts" role="group" aria-label="よく使うテーマ"></div>
+    <div class="quick-rail">
+     <div id="shortcuts" role="group" aria-label="テーマの横スクロール一覧" aria-describedby="swipe-help"></div>
+     <span id="swipe-help" class="sr">横にスクロールするとすべてのテーマが表示されます。キーボードでは左右の矢印でも項目を移動できます。</span>
+     <span class="rail-more" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><use href="#i-right"/></svg></span>
+    </div>
    </div>
   </aside>
   <section class="results" id="results" tabindex="-1" aria-label="記事一覧">
@@ -600,7 +604,7 @@ const FLIGHT = [
   {key:"n5cc04d4dabb0", note:"AIの裏側で動いている仕組みを、用語で知る"}
 ];
 
-const RELEASE="2.0.0-preview.2";
+const RELEASE="2.0.0-preview.3";
 const ASSETS={};
 const src=file=>ASSETS[file] || ("assets/"+file+".webp");
 const $=s=>document.querySelector(s);
@@ -748,6 +752,12 @@ function selectTopic(id,go=false){
   mood=id;series="";set("mood",mood);
   if(dialog.open)dialog.close();
   refresh(go);
+  if(mood==="all"){
+    rail.scrollLeft=0;
+    if(rail.contains(document.activeElement))rail.firstElementChild.focus({preventScroll:true});
+  }
+  else showRailChip(rail.querySelector("[aria-pressed=true]"));
+  syncRail();
   if(!go&&results.getBoundingClientRect().top<0)results.scrollIntoView();
 }
 function selectSeries(id,fromLink=false){
@@ -801,11 +811,34 @@ $("#theme").addEventListener("click",()=>{
 themeLabel();
 for(const m of MOODS){
   $("#moods").append(makeTopic(m));
-  if(m.id!=="all")$("#shortcuts").append(makeTopic(m,true));
+  $("#shortcuts").append(makeTopic(m,true));
 }
+const rail=$("#shortcuts");
+const railWrap=rail.parentElement;
+function syncRail(){
+  railWrap.toggleAttribute("data-more",rail.clientWidth>0&&rail.scrollWidth-rail.clientWidth-rail.scrollLeft>1);
+}
+function showRailChip(chip,align=false){
+  if(!chip||!rail.clientWidth)return;
+  const r=rail.getBoundingClientRect(), b=chip.getBoundingClientRect();
+  if(align||b.left<r.left)rail.scrollLeft+=b.left-r.left;
+  else if(b.right>r.right-18)rail.scrollLeft+=b.right-r.right+18;
+  syncRail();
+}
+rail.addEventListener("scroll",syncRail,{passive:true});
+rail.addEventListener("focusin",event=>showRailChip(event.target.closest("[data-mood]")));
+rail.addEventListener("keydown",event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  const chips=Array.from(rail.children), i=chips.indexOf(event.target);
+  if(i<0)return;
+  const index={ArrowLeft:Math.max(0,i-1),ArrowRight:Math.min(chips.length-1,i+1),Home:0,End:chips.length-1}[event.key];
+  if(index===undefined)return;
+  event.preventDefault();
+  chips[index].focus({preventScroll:true});
+});
 function placeholder(){q.placeholder=window.innerWidth<381?"記事を検索　例：ChatGPT":"記事を検索　例：ChatGPT、イラスト"}
 placeholder();
-window.addEventListener("resize",placeholder,{passive:true});
+window.addEventListener("resize",()=>{placeholder();syncRail()},{passive:true});
 $("#total").textContent=ARTICLES.length+"記事";
 $("#nSeries").textContent=SERIES.length+"シリーズ";
 $("#asOf").textContent=fmtDate(AS_OF)+" 収録";
@@ -854,6 +887,8 @@ function handleHash(){
 }
 window.addEventListener("hashchange",handleHash);
 render();handleHash();followScroll();
+showRailChip(rail.querySelector("[aria-pressed=true]"),mood!=="all");
+syncRail();
 
 
 </script>
